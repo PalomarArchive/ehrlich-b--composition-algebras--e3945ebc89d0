@@ -62,8 +62,8 @@ presupposes associativity, which is the hypothesis Hurwitz's theorem must not ha
 The form is carried as a symmetric bilinear map rather than as a `QuadraticForm`; over `ℝ`
 the two are interchangeable.  There are four fields and no more, so nothing is smuggled into
 the class and out of the theorem below. -/
-class CompositionAlgebra (C : Type u) [NonAssocRing C] [Module ℝ C]
-    [IsScalarTower ℝ C C] [SMulCommClass ℝ C C] where
+class CompositionAlgebra (C : Type u) [instRing : NonAssocRing C] [instMod : Module ℝ C]
+    [instTower : IsScalarTower ℝ C C] [instSMulComm : SMulCommClass ℝ C C] where
   /-- The defining bilinear form. -/
   B : C →ₗ[ℝ] C →ₗ[ℝ] ℝ
   /-- The form is symmetric. -/
@@ -183,8 +183,9 @@ No associativity, no commutativity, and no division hypothesis is assumed: the f
 fields above are the whole input. `ℝ`, `ℂ` and `ℍ` above attain the first three values and
 the octonions attain the fourth, so none of the four can be dropped. -/
 theorem finrank_eq_one_or_two_or_four_or_eight
-    {C : Type u} [NonAssocRing C] [Module ℝ C] [IsScalarTower ℝ C C] [SMulCommClass ℝ C C]
-    [CompositionAlgebra C] [Nontrivial C] [FiniteDimensional ℝ C] :
+    {C : Type u} [instRing : NonAssocRing C] [instMod : Module ℝ C]
+    [instTower : IsScalarTower ℝ C C] [instSMulComm : SMulCommClass ℝ C C]
+    [instCA : CompositionAlgebra C] [instNT : Nontrivial C] [instFD : FiniteDimensional ℝ C] :
     Module.finrank ℝ C = 1 ∨ Module.finrank ℝ C = 2 ∨ Module.finrank ℝ C = 4 ∨
       Module.finrank ℝ C = 8 :=
   _root_.CompositionAlgebra.finrank_eq_one_or_two_or_four_or_eight

@@ -61,8 +61,8 @@ namespace CayleyDickson
 /-- A **Euclidean composition algebra**: a unital, `ℝ`-bilinear, not necessarily associative
 or commutative product together with a symmetric positive-definite bilinear form whose
 quadratic form is multiplicative.  Four fields and no more. -/
-class CompositionAlgebra (C : Type u) [NonAssocRing C] [Module ℝ C]
-    [IsScalarTower ℝ C C] [SMulCommClass ℝ C C] where
+class CompositionAlgebra (C : Type u) [instRing : NonAssocRing C] [instMod : Module ℝ C]
+    [instTower : IsScalarTower ℝ C C] [instSMulComm : SMulCommClass ℝ C C] where
   /-- The defining bilinear form. -/
   B : C →ₗ[ℝ] C →ₗ[ℝ] ℝ
   /-- The form is symmetric. -/
@@ -74,8 +74,9 @@ class CompositionAlgebra (C : Type u) [NonAssocRing C] [Module ℝ C]
 
 namespace CompositionAlgebra
 
-variable {C : Type u} [NonAssocRing C] [Module ℝ C]
-  [IsScalarTower ℝ C C] [SMulCommClass ℝ C C] [CompositionAlgebra C]
+variable {C : Type u} [instRing : NonAssocRing C] [instMod : Module ℝ C]
+  [instTower : IsScalarTower ℝ C C] [instSMulComm : SMulCommClass ℝ C C]
+  [instCA : CompositionAlgebra C]
 
 /-- The inner product `⟪x, y⟫` of a composition algebra. -/
 def ip (x y : C) : ℝ := B x y
@@ -112,7 +113,8 @@ def CD (D : Type u) : Type u := D × D
 
 namespace CD
 
-variable {D : Type u} [NonAssocRing D] [Module ℝ D] [IsScalarTower ℝ D D] [SMulCommClass ℝ D D]
+variable {D : Type u} [instRing : NonAssocRing D] [instMod : Module ℝ D]
+  [instTower : IsScalarTower ℝ D D] [instSMulComm : SMulCommClass ℝ D D]
 
 instance instAddCommGroup : AddCommGroup (CD D) := inferInstanceAs (AddCommGroup (D × D))
 
@@ -144,7 +146,7 @@ def snd (x : CD D) : D := Prod.snd (α := D) (β := D) x
 @[simp] theorem fst_smul (r : ℝ) (x : CD D) : (r • x).fst = r • x.fst := rfl
 @[simp] theorem snd_smul (r : ℝ) (x : CD D) : (r • x).snd = r • x.snd := rfl
 
-variable [CompositionAlgebra D]
+variable [instCA : CompositionAlgebra D]
 
 instance instOne : One (CD D) := ⟨mk 1 0⟩
 
@@ -195,8 +197,9 @@ Euclidean composition algebra**, with the doubled form `bilin`.
 The three conjuncts are, in order, symmetry of the form, positive-definiteness, and the
 composition law `N(x y) = N(x) N(y)`.  Associativity of `D` is a hypothesis of the theorem
 rather than of the class, so what the statement isolates is exactly where it is needed. -/
-theorem CD.isCompositionAlgebra {D : Type u} [NonAssocRing D] [Module ℝ D]
-    [IsScalarTower ℝ D D] [SMulCommClass ℝ D D] [CompositionAlgebra D] [Nontrivial D]
+theorem CD.isCompositionAlgebra {D : Type u} [instRing : NonAssocRing D]
+    [instMod : Module ℝ D] [instTower : IsScalarTower ℝ D D]
+    [instSMulComm : SMulCommClass ℝ D D] [instCA : CompositionAlgebra D] [instNT : Nontrivial D]
     (hassoc : ∀ p q r : D, (p * q) * r = p * (q * r)) :
     (∀ x y : CD D, CD.bilin x y = CD.bilin y x) ∧
     (∀ x : CD D, x ≠ 0 → 0 < CD.bilin x x) ∧

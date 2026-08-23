@@ -74,8 +74,8 @@ presupposes associativity, which is the hypothesis Hurwitz's theorem must not ha
 The form is carried as a symmetric bilinear map rather than as a `QuadraticForm`; over `ℝ`
 the two are interchangeable.  There are four fields and no more, so nothing is smuggled into
 the class and out of the theorem below. -/
-class CompositionAlgebra (C : Type u) [NonAssocRing C] [Module ℝ C]
-    [IsScalarTower ℝ C C] [SMulCommClass ℝ C C] where
+class CompositionAlgebra (C : Type u) [instRing : NonAssocRing C] [instMod : Module ℝ C]
+    [instTower : IsScalarTower ℝ C C] [instSMulComm : SMulCommClass ℝ C C] where
   /-- The defining bilinear form. -/
   B : C →ₗ[ℝ] C →ₗ[ℝ] ℝ
   /-- The form is symmetric. -/
@@ -87,8 +87,9 @@ class CompositionAlgebra (C : Type u) [NonAssocRing C] [Module ℝ C]
 
 /-- The norm form `N x = B x x` of a composition algebra.  Positive definite by `B_pos`, and
 multiplicative by `B_comp`. -/
-def nf {C : Type u} [NonAssocRing C] [Module ℝ C] [IsScalarTower ℝ C C] [SMulCommClass ℝ C C]
-    [CompositionAlgebra C] (x : C) : ℝ := CompositionAlgebra.B x x
+def nf {C : Type u} [instRing : NonAssocRing C] [instMod : Module ℝ C]
+    [instTower : IsScalarTower ℝ C C] [instSMulComm : SMulCommClass ℝ C C]
+    [instCA : CompositionAlgebra C] (x : C) : ℝ := CompositionAlgebra.B x x
 
 /-- An **isomorphism of composition algebras**: an `ℝ`-linear equivalence preserving the unit,
 the product **and the norm form**.
@@ -97,10 +98,10 @@ The norm clause is carried rather than derived.  It makes the conclusion below s
 stronger than the unit-and-product-only notion, and it is what says the two algebras agree as
 *normed* algebras and not merely as rings. -/
 structure IsCompIso {C : Type u} {D : Type v}
-    [NonAssocRing C] [Module ℝ C] [IsScalarTower ℝ C C] [SMulCommClass ℝ C C]
-    [CompositionAlgebra C]
-    [NonAssocRing D] [Module ℝ D] [IsScalarTower ℝ D D] [SMulCommClass ℝ D D]
-    [CompositionAlgebra D]
+    [instRingC : NonAssocRing C] [instModC : Module ℝ C] [instTowerC : IsScalarTower ℝ C C]
+    [instSMulCommC : SMulCommClass ℝ C C] [instCAC : CompositionAlgebra C]
+    [instRingD : NonAssocRing D] [instModD : Module ℝ D] [instTowerD : IsScalarTower ℝ D D]
+    [instSMulCommD : SMulCommClass ℝ D D] [instCAD : CompositionAlgebra D]
     (f : C ≃ₗ[ℝ] D) : Prop where
   /-- The unit is preserved. -/
   map_one : f 1 = 1
@@ -403,8 +404,9 @@ No associativity, no commutativity, and no division hypothesis is assumed: the f
 fields are the whole input.  The four targets are built above, so each branch is attained and
 none is decorative. -/
 theorem hurwitz_classification
-    {C : Type u} [NonAssocRing C] [Module ℝ C] [IsScalarTower ℝ C C] [SMulCommClass ℝ C C]
-    [CompositionAlgebra C] [Nontrivial C] [FiniteDimensional ℝ C] :
+    {C : Type u} [instRing : NonAssocRing C] [instMod : Module ℝ C]
+    [instTower : IsScalarTower ℝ C C] [instSMulComm : SMulCommClass ℝ C C]
+    [instCA : CompositionAlgebra C] [instNT : Nontrivial C] [instFD : FiniteDimensional ℝ C] :
     (∃ f : C ≃ₗ[ℝ] ℝ, IsCompIso f) ∨ (∃ f : C ≃ₗ[ℝ] ℂ, IsCompIso f) ∨
       (∃ f : C ≃ₗ[ℝ] ℍ[ℝ], IsCompIso f) ∨ (∃ f : C ≃ₗ[ℝ] Oct, IsCompIso f) := sorry
 
