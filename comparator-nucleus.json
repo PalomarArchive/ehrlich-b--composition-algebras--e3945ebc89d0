@@ -1,0 +1,6 @@
+{
+  "challenge_module": "NucleusChallenge",
+  "solution_module": "NucleusSolution",
+  "theorem_names": ["OctonionNucleus.nucleus_real"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

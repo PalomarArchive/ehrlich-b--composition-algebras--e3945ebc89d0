@@ -1,0 +1,6 @@
+{
+  "challenge_module": "CayleyDicksonChallenge",
+  "solution_module": "CayleyDicksonSolution",
+  "theorem_names": ["CayleyDickson.CD.isCompositionAlgebra"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

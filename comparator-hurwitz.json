@@ -1,0 +1,6 @@
+{
+  "challenge_module": "HurwitzChallenge",
+  "solution_module": "HurwitzSolution",
+  "theorem_names": ["HurwitzClassification.hurwitz_classification"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "DimensionChallenge",
+  "solution_module": "DimensionSolution",
+  "theorem_names": ["HurwitzDimension.finrank_eq_one_or_two_or_four_or_eight"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

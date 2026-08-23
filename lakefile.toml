@@ -1,7 +1,13 @@
 name = "composition_algebras"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["CompositionAlgebras"]
+defaultTargets = [
+  "CompositionAlgebras",
+  "HurwitzChallenge", "HurwitzSolution",
+  "DimensionChallenge", "DimensionSolution",
+  "CayleyDicksonChallenge", "CayleyDicksonSolution",
+  "NucleusChallenge", "NucleusSolution",
+]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
