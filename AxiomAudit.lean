@@ -1,4 +1,8 @@
 import CompositionAlgebras
+import HurwitzSolution
+import DimensionSolution
+import CayleyDicksonSolution
+import NucleusSolution
 
 /-! # Axiom census, closure allowlist, coverage, and headline sentinels
 
@@ -25,9 +29,13 @@ which therefore fails rather than warns:
 2. **exact-closure sentinels** — the advertised results, each pinned by `#guard_msgs` to
    *exactly* the three core axioms. The census above already bounds every tracked
    declaration; these name the endpoints a reader is being asked to trust;
-3. **statement freezes** — the printed types of the four registered theorems and of the
+3. **statement freezes** — the printed types of the headline theorems and of the
    `CompositionAlgebra` and `IsCompIso` constructors, so that a silent weakening of a
-   statement under an unchanged name fails.
+   statement under an unchanged name fails;
+4. **registered-entry sentinels** — the four Palomar solution theorems, which live outside the
+   `CompositionAlgebras` prefix and so are not visited by the census, each pinned to exactly
+   the three core axioms.  The matching challenge modules are deliberately not imported: they
+   carry a `sorry` by construction.
 -/
 
 -- A recursive `.lean` source enumeration for the coverage check in gate 1(c).
@@ -257,3 +265,26 @@ info: @CompositionAlgebra.IsCompIso.mk : ∀ {C : Type u_1} {D : Type u_2} [inst
 -/
 #guard_msgs (whitespace := lax) in
 #check @CompositionAlgebra.IsCompIso.mk
+
+/-! ## Gate 4: registered-entry sentinels
+
+The four theorems the comparator configurations register.  Each lives in a `*Solution`
+module, outside the `CompositionAlgebras` prefix the census walks, so each is pinned here
+by name.  The corresponding `*Challenge` modules are not imported anywhere in this file:
+they state the same theorems with `sorry`, which is what makes them challenges. -/
+
+/-- info: 'HurwitzClassification.hurwitz_classification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HurwitzClassification.hurwitz_classification
+
+/-- info: 'HurwitzDimension.finrank_eq_one_or_two_or_four_or_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HurwitzDimension.finrank_eq_one_or_two_or_four_or_eight
+
+/-- info: 'CayleyDickson.CD.isCompositionAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CayleyDickson.CD.isCompositionAlgebra
+
+/-- info: 'OctonionNucleus.nucleus_real' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OctonionNucleus.nucleus_real
