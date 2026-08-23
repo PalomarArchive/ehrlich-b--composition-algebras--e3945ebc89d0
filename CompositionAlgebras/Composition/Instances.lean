@@ -47,7 +47,7 @@ They are assembled here from the distributivity and unit lemmas already proved t
 
 ## Scope
 
-Substrate. This file states no theorem of the paper and moves no manifest row.
+Substrate, and the non-vacuity witness for `Composition/Defs.lean`'s class.
 -/
 
 noncomputable section

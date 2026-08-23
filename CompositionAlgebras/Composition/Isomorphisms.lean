@@ -14,13 +14,12 @@ set_option linter.unusedSectionVars false
 
 `CD ℝ ≃ ℂ`, `CD ℂ ≃ ℍ` and `CD ℍ ≃ 𝕆`, each as an isomorphism of composition algebras.
 
-These are item (3) of `WallCertificates/hurwitz-classification.lean`, which itemises what
-turning Hurwitz's *dimension* theorem into Hurwitz's *classification* still needs: (1) the
-external `CD` functor, built in `Composition/CayleyDickson.lean`; (2) a transport lemma
-identifying `CD D` with the internal double `double A u` of `Composition/Doubling.lean`; and
-(3) these three. ★ Item (2) is **not** in this file: it is `CompEmb.double` in
-`Composition/Classification.lean`, which also assembles all three items into
-`hurwitz_classification`. This file proves only the base cases.
+These are item (3) of the three things that turning Hurwitz's *dimension* theorem into
+Hurwitz's *classification* needs: (1) the external `CD` functor, built in
+`Composition/CayleyDickson.lean`; (2) a transport lemma identifying `CD D` with the internal
+double `double A u` of `Composition/Doubling.lean`; and (3) these three. ★ Item (2) is **not**
+in this file: it is `CompEmb.double` in `Composition/Classification.lean`, which also assembles
+all three items into `hurwitz_classification`. This file proves only the base cases.
 
 ## Main definitions
 
@@ -60,7 +59,8 @@ correspondence, and nothing downstream depends on which one is used.
 
 ## Scope
 
-Substrate. This file states no theorem of the paper and moves no manifest row.
+Substrate for the classification: it supplies the three base identifications the
+doubling chain is renamed along.
 -/
 
 open CompositionAlgebra

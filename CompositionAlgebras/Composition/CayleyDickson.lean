@@ -50,7 +50,9 @@ of bridging lemmas.
 
 ## Scope
 
-Substrate. This file states no theorem of the paper and moves no manifest row.
+Substrate for the classification. The headline declaration is the instance
+`CD.instCompositionAlgebra`; the classification itself is
+`Composition/Classification.lean`.
 -/
 
 namespace CompositionAlgebra

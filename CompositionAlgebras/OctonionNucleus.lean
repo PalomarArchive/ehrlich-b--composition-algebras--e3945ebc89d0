@@ -10,10 +10,12 @@ set_option maxHeartbeats 4000000
 /-!
 # The nucleus of the octonions is `ℝ · 1`
 
-`nucleus 𝕆 = ℝ` is ingredient **(N)** of `ALBERT-KERNEL-MEMO.md` (2026-08-04) in the
-`twist-normal-form-lean` project: the one computational input the memo's "unit-slot
-argument" needs in order to discharge `IsAlbertModel.block_injective` without Spin(8),
-triality, or any rank certificate.
+The **nucleus** of a not-necessarily-associative algebra is the set of elements that
+associate with everything.  For the octonions it is as small as it can be: `ℝ · 1`.  The
+statement below is the "third slot" form -- `c` associates in the last position, `(x y) c =
+x (y c)`, for all `x, y` -- and concludes that `c` has no imaginary part.  Equivalently:
+`𝕆` is as far from associative as an alternative algebra gets, since by the alternative
+laws any two elements already generate an associative subalgebra.
 
 The proof is the finite Cayley-table check the memo describes. For each of the seven Fano
 triples `(i, j, k)` the associator `[e_i, e_j, c]` is expanded in coordinates; each
@@ -22,14 +24,8 @@ relation `c.coords m = -c.coords m`. Three triples already cover all seven imagi
 indices — `(1,2,4)` kills `3,5,6,7`, `(2,3,5)` kills `1,4,6,7`, `(3,4,6)` kills `1,2,5,7` —
 and all seven are used here for margin.
 
-`decide` handles the `Fin 8` guards; no `native_decide` (the Paper A axiom census rejects
-it, and this file is intended to port into that tree alongside `Octonions.lean`).
-
-## Provenance
-
-Written 2026-08-08 to test the memo's "weeks, not blocked" estimate for the `H₃(𝕆)` row,
-after the claim "octonions exist in no prover" was found to be false of this project. See
-`twist-normal-form-lean/LEDGER.md`, the `H₃(𝕆)` row correction.
+`decide` handles the `Fin 8` guards.  There is no `native_decide` here or anywhere in this
+development, so nothing below rests on the compiler.
 -/
 namespace Octonion
 

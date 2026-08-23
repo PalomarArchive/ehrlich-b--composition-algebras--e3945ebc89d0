@@ -41,11 +41,11 @@ identity: degree 2 in 16 variables for `re_mul_comm`, degree 3 in 24 variables f
 `re_mul_assoc`.  Both are inside the default heartbeat budget; no `set_option
 maxHeartbeats` is needed anywhere in this file.
 
-## Provenance
+## Downstream
 
-Written 2026-08-22 for the Albert-algebra branch, which needs the trace form on `h₃(𝕆)`
-before the `EJA/` layer (spectral theorem included) can apply to it.  These lemmas were
-absent from `Octonions.lean` and `OctonionNucleus.lean`.
+`OctonionModule.lean` reads these two identities in `octIp` vocabulary as
+`octIp_conj_cyc` and `octIp_conj_cyc'`, which is the form the trace form on hermitian
+octonionic matrices is built over.
 -/
 
 namespace Octonion

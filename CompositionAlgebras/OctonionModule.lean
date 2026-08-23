@@ -84,7 +84,7 @@ instance instModule : Module ℝ Octonion where
 
 `octIp x y = ∑ᵢ xᵢ yᵢ` is the standard positive-definite form.  `octIp_eq_re` identifies it
 with the trace form `re (x ȳ)` of `OctonionTrace.lean`, which is how the cyclic identities
-there reach the Albert trace form in `Albert/Inner.lean`. -/
+there reach the trace form on hermitian octonionic matrices. -/
 
 /-- The Euclidean inner product on the octonions. -/
 def octIp (x y : Octonion) : ℝ := ∑ i, x.coords i * y.coords i
@@ -137,9 +137,9 @@ theorem re_three_cyc (x y z : Octonion) :
     re (mul (mul x y) z) = re (mul (mul y z) x) := by
   rw [re_mul_assoc, re_mul_comm]
 
-/-- Cyclic rotation of a conjugated triple, in the `octIp` vocabulary the Albert trace form is
-written in.  This and `octIp_conj_cyc'` are the only octonionic input to `Albert/Inner.lean`'s
-Euclidean hypothesis. -/
+/-- Cyclic rotation of a conjugated triple, in the `octIp` vocabulary the trace form on
+hermitian octonionic matrices is written in.  This and `octIp_conj_cyc'` are the only
+octonionic input that form's Euclidean hypothesis needs. -/
 theorem octIp_conj_cyc (a b c : Octonion) :
     octIp (mul (conj a) (conj b)) c = octIp (mul (conj b) (conj c)) a := by
   rw [octIp_eq_re, octIp_eq_re]

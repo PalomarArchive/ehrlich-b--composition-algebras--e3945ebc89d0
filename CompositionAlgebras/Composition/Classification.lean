@@ -49,7 +49,7 @@ proof is what makes that true, and it is not repeated.
 
 ## Scope
 
-Substrate. This file states no theorem of the paper and moves no manifest row.
+This file carries `hurwitz_classification`, the headline theorem of the development.
 -/
 
 namespace CompositionAlgebra

@@ -62,7 +62,8 @@ dimension theorem, which it uses only once, to know the third double is everythi
 
 ## Scope
 
-Substrate. This file states no theorem of the paper and moves no manifest row.
+This file carries `finrank_eq_one_or_two_or_four_or_eight`, Hurwitz's theorem in
+dimension form.
 -/
 
 namespace CompositionAlgebra

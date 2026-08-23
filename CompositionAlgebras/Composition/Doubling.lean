@@ -49,7 +49,7 @@ The named results are the four listed above plus their inputs: `cstar_mul_mul`
 
 ## Scope
 
-Substrate. This file states no theorem of the paper and moves no manifest row.
+Substrate for the two Hurwitz theorems. It states neither of them.
 -/
 
 namespace CompositionAlgebra

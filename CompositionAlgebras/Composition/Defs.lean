@@ -54,7 +54,7 @@ Everything below is derived from the four class fields alone.
 
 ## Scope
 
-This file is substrate. It states no theorem of the paper and moves no manifest row.
+Substrate for the two Hurwitz theorems. It states neither of them.
 -/
 
 universe u

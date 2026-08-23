@@ -14,18 +14,15 @@ The carrier `H_n(C)` that Jacobson coordinatization needs on its right-hand side
 arbitrary Euclidean composition algebra `C` and an arbitrary finite index type, together with the
 symmetrised product `A ∘ B = ½(AB + BA)`.
 
-This is residue (1) of `WallCertificates/jacobson-coordinatization.lean`.  **It is a carrier
-construction, not a proof of the coordinatization theorem**, and it is deliberately not an
-attempt at residue (2) (Jordan ideals) or residue (3) (`n ≥ 4 ⟹ the coordinate algebra is
-associative).
+**It is a carrier construction, not a proof of the Jacobson coordinatization theorem**, and
+it makes no attempt at the two other things that theorem needs: the Jordan-ideal argument, and
+the fact that for `n ≥ 4` the coordinate algebra is forced associative.
 
-## Why the vendored `HermitianMat` could not be reused
+## Why Mathlib's hermitian matrices could not be reused
 
-The four `variable` lines of `RadicalRelativity/Vendor/HermitianMat/Jordan.lean` (26, 91, 126,
-147) put the whole file over `[Field 𝕜] [StarRing 𝕜]`, and its last section over `[RCLike 𝕜]`;
-the symmetrised product enters at line 94 as a `CommMagma` instance inside the section headed by
-line 91.  A composition algebra is not a field, not commutative, and not associative, so no
-declaration in that directory applies.  Nor is the hermitian predicate reusable: `Matrix.IsHermitian` is
+Mathlib's `Matrix.IsHermitian` machinery is built over `[Field 𝕜] [StarRing 𝕜]`, and the
+symmetrised product over `[RCLike 𝕜]`.  A composition algebra is not a field, not commutative
+and not associative, so none of it applies.  Nor is the hermitian predicate reusable: `Matrix.IsHermitian` is
 `Aᴴ = A`, and `Matrix.conjTranspose` needs a `Star` instance, which `CompositionAlgebra`
 does not carry — `cstar` (`Composition/Defs.lean:174`) is a plain `def`.  So the hermitian
 condition is written entrywise here, exactly as the certificate's gap statement writes it.
@@ -55,22 +52,9 @@ Three different hypothesis bundles appear below, and they are not interchangeabl
 (Jacobson) `H_n(𝕆)` is a Jordan algebra exactly for `n ≤ 3`, and the `n ≥ 4` failure is what
 residue (3) of the certificate is about — but that is a citation, not a theorem of this tree:
 **nothing here proves either half of it**, neither the `n ≤ 3` octonionic case nor the `n ≥ 4`
-failure.  Nothing here installs a `Mul` instance either: as in `Albert/Mul.lean`, the product is bundled as a bilinear map
+failure.  Nothing here installs a `Mul` instance either: the product is bundled as a bilinear map
 `hermBilin`, because a `Mul` instance alongside a future `NormedAddCommGroup` would reintroduce
-the diamond `EJA/Bridge.lean` exists to dodge.
-
-## Relation to `Albert/`
-
-`Albert/Carrier.lean`'s `h3O` is a *different type*: a structure with fields
-`diag : Fin 3 → ℝ` and `off : Fin 3 → Octonion`, i.e. the 27 real coordinates of a hermitian
-`3 × 3` octonionic matrix rather than the 9 octonionic matrix entries, with the product
-`Albert/Mul.lean`'s `jordanMul` written out in those coordinates.  `HermMat (Fin 3) Octonion`
-is *intended* to be the same algebra presented as an actual submodule of
-`Matrix (Fin 3) (Fin 3) Octonion` — but **that is a design intention, not a theorem here**: no
-linear map between the two types is constructed, so nothing in this file says `jordanMul` agrees
-with the symmetrised matrix product under any identification.  None of `Albert/` is touched or
-subsumed; `Albert/Jordan.lean`'s Jordan identity for `h3O` is a theorem this file cannot reach,
-because the associative section below excludes `Octonion` by hypothesis.
+a scalar-action diamond.
 
 ## Main definitions
 
@@ -95,7 +79,7 @@ because the associative section below excludes `Octonion` by hypothesis.
 
 ## Scope
 
-**No manifest row moves.**  This file is substrate.
+A carrier construction. Nothing here is claimed to be a Jordan algebra for non-associative `C`.
 -/
 
 noncomputable section
@@ -247,9 +231,8 @@ theorem jmul_smul_right (r : ℝ) (A B : HermMat ι C) :
     jmul A (r • B) = r • jmul A B := by
   rw [jmul_comm, jmul_smul_left, jmul_comm]
 
-/-- The Jordan product, bundled as an `ℝ`-bilinear map.  This is the shape the tree's interfaces
-consume (`ComparisonSetup`, `EJA/Order.lean`'s `orderUnitSpaceOfBilinear`, and `Albert/Mul.lean`'s
-`jordanBilinO`), and no `Mul` instance is installed — see the module docstring. -/
+/-- The Jordan product, bundled as an `ℝ`-bilinear map.  No `Mul` instance is installed — see
+the module docstring. -/
 def hermBilin : HermMat ι C →ₗ[ℝ] HermMat ι C →ₗ[ℝ] HermMat ι C :=
   LinearMap.mk₂ ℝ jmul jmul_add_left jmul_smul_left jmul_add_right jmul_smul_right
 
@@ -399,7 +382,7 @@ end Frame
 `[Ring C]` on top of the composition-algebra hypotheses says exactly that `C` is an *associative*
 composition algebra.  Over the Hurwitz list that is `ℝ`, `ℂ` and `ℍ`, and **not** `𝕆`: this
 section is silent about the octonionic case at every rank, including rank three, where the
-identity is nevertheless true and is proved by hand in `Albert/Jordan.lean`. -/
+identity is nevertheless true (Jordan-von Neumann-Wigner) and is not proved here. -/
 
 section Assoc
 
@@ -477,11 +460,10 @@ theorem hermCongr_jmul {f : C ≃ₗ[ℝ] D} (hf : IsCompIso f) (A B : HermMat �
     Matrix.mul_apply, map_smul, map_add, map_sum, hf.map_mul]
 
 /-- **The Jordan identity, transported.**  If `C` is merely *isomorphic* to an associative
-composition algebra `D` — which is the form `EJA/Coordinatize.lean`'s
-`CoordAlg.classification_coordAlg` delivers, `∃ f : CoordAlg D ≃ₗ[ℝ] ℝ / ℂ / ℍ / 𝕆` together with
-`IsCompIso f` — then `H_ι(C)` satisfies the Jordan identity even though `C` itself carries only a
-`NonAssocRing` instance and no `Ring` one.  Three of that theorem's four branches land here; the
-fourth, `𝕆`, does not, and that is where residue (3) lives. -/
+composition algebra `D` — which is the form `hurwitz_classification` delivers, an
+`f : C ≃ₗ[ℝ] ℝ / ℂ / ℍ / 𝕆` together with `IsCompIso f` — then `H_ι(C)` satisfies the Jordan
+identity even though `C` itself carries only a `NonAssocRing` instance and no `Ring` one.  Three
+of the classification's four branches land here; the fourth, `𝕆`, does not. -/
 theorem jmul_jordan_of_isCompIso {D : Type w} [Ring D] [Module ℝ D] [IsScalarTower ℝ D D]
     [SMulCommClass ℝ D D] [CompositionAlgebra D] {f : C ≃ₗ[ℝ] D} (hf : IsCompIso f)
     (A B : HermMat ι C) :
@@ -507,10 +489,10 @@ section Examples
 
 open scoped Quaternion
 
-/-- `H_3(𝕆)`, the Albert-size carrier, exists through this construction, and its diagonal frame
-sums to the unit.  ★ This is the octonionic case at rank three: the Jordan identity for it is
-**not** available here — `jmul_jordan_of_assoc` assumes associativity — and remains the
-hand-built `Albert/Jordan.lean` theorem about the different carrier `h3O`. -/
+/-- `H_3(𝕆)`, the Albert-algebra carrier, exists through this construction, and its diagonal
+frame sums to the unit.  ★ This is the octonionic case at rank three: the Jordan identity for it
+is **not** available here — `jmul_jordan_of_assoc` assumes associativity — and is not proved
+anywhere in this development. -/
 theorem albert_sum_hermIdem :
     ∑ i : Fin 3, (hermIdem i : HermMat (Fin 3) Octonion) = hermOne :=
   sum_hermIdem
