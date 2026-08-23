@@ -10,9 +10,13 @@ import Mathlib.Tactic.NormNum
 # The nucleus of the octonions is `ℝ · 1`
 
 The **nucleus** of a not-necessarily-associative algebra is the set of elements that
-associate with everything else.  For an associative algebra it is the whole algebra; the
-theorem below says that for the octonions it is as small as it can possibly be, the real
-line `ℝ · 1`.
+associate with everything else.  For an associative algebra it is the whole algebra; for the
+octonions it is as small as it can possibly be, the real line `ℝ · 1`.
+
+**What is formalized here is the substantive inclusion**, nucleus `⊆ ℝ · 1`: an element that
+associates in the last position against every pair has vanishing imaginary coordinates.  The
+converse inclusion — that every real multiple of `1` does associate — is immediate and is
+**not** formalized in this entry, so the equality in the heading is not itself a theorem below.
 
 The statement is the "third slot" form: if `c` associates in the last position, that is
 `(x y) c = x (y c)` for **all** `x` and `y`, then `c` has no imaginary part.  Nothing weaker
