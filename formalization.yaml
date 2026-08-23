@@ -8,54 +8,25 @@ project:
     - "Bryan Ehrlich"
   license: "Apache-2.0"
   description: >-
-    A Euclidean composition algebra over R is a real vector space C carrying a unital,
-    not necessarily associative or commutative, R-bilinear product, together with a
-    symmetric positive-definite bilinear form B whose quadratic form N x = B x x is
-    multiplicative: N (x y) = N x * N y. Hurwitz's theorem (1898) says there are exactly
-    four of them: R, C, H and O.
-
-    This development proves it in both forms. The dimension form says a finite-dimensional
-    such algebra has real dimension 1, 2, 4 or 8. The classification form says it is
-    isomorphic, as a composition algebra, to R, C, H or O; the isomorphism is R-linear and
-    preserves the unit, the product and the norm form, so it is an isomorphism of normed
-    algebras and not merely of rings. Both are proved from the four class fields alone: no
-    associativity, no commutativity, no division hypothesis, and no finiteness beyond
-    finite-dimensionality.
-
-    The two directions of one identity. The dimension bound doubles inside C: given a
-    composition subalgebra A and a unit u orthogonal to it, the submodule A + A u is again
-    one, of twice the dimension, and a fourth doubling would force A_3 associative, hence
-    A_2 commutative, hence A_1 inside the line through the unit, a contradiction. The
-    classification needs the converse construction, the external Cayley-Dickson type former
-    CD D = D x D with product (a,b)(c,d) = (a c - d* b, d a + b c*), which is registered
-    here separately: it is a composition algebra whenever D is associative. Associativity
-    enters exactly once, in the cross term, and it is the same identity the dimension proof
-    reads in the opposite direction. That is why the list stops at O, and why the sedenions
-    have zero divisors.
-
-    Also registered, and used by neither Hurwitz theorem: the nucleus of the octonions is
-    the real line. If c associates in the third slot against every pair of octonions, then
-    all seven imaginary coordinates of c vanish. Read against the alternative laws this is
-    sharp, since any two octonions already generate an associative subalgebra.
-
-    Carriers. The octonions are built concretely, as R^8 with the Fano multiplication table
-    written out in coordinates; Degen's eight-square identity is proved from that table with
-    no reference to composition algebras, and it is what discharges the composition law for
-    O. R, C and H are built over Mathlib's carriers. All four are constructed rather than
-    assumed, in the challenge files as well as in the library, because a theorem quantified
-    over an empty class would be vacuously true.
-
-    Scope. Four Comparator configurations are carried, selecting four theorems between them;
-    each configuration is a separate submission and a separate entry, and no one entry
-    contains all four. No Palomar claim is made for any other declaration in the repository.
-
-    What is not here. Aut(O) = G_2 is not stated, nor triality, Spin(8), or anything else
-    about the exceptional groups. H_3(O) is not proved to be a Jordan algebra: the
-    development builds hermitian matrices H_i(C) over an arbitrary composition algebra with
-    the symmetrised product, and proves the Jordan identity only for associative C, which
-    over the Hurwitz list means R, C and H and not O. The rank-three octonionic case is true
-    (Jordan-von Neumann-Wigner) and is not proved here. The Jacobson coordinatization
-    theorem is not proved; HermMat is the carrier its right-hand side needs and nothing more.
+    Hurwitz's theorem (1898): the Euclidean composition algebras over R - a unital, not
+    necessarily associative or commutative bilinear product together with a symmetric
+    positive-definite form whose quadratic form is multiplicative - are exactly R, C, H and O.
+    One Comparator configuration selects four theorems: the classification, concluding an
+    R-linear isomorphism that preserves the unit, the product and the norm form; the weaker
+    dimension form, that the real dimension is 1, 2, 4 or 8; that the Cayley-Dickson double
+    CD D = D x D is again a composition algebra whenever D is associative, which is why doubling
+    yields C, H and O and then stops; and that the nucleus of O is the real line, in the
+    substantive direction, that an octonion associating in the third slot against every pair has
+    vanishing imaginary coordinates. Nothing beyond the four class fields is assumed - no
+    associativity, no commutativity, no division - and the doubling theorem carries associativity
+    as an explicit hypothesis, isolating the single cross term where it is spent. All four
+    targets are constructed rather than postulated, O concretely as R^8 with the Fano table and
+    Degen's eight-square identity proved from it, so no branch is attained vacuously. Aut(O) =
+    G_2, triality and Spin(8) are absent, and H_3(O) is not shown to be a Jordan algebra:
+    hermitian matrices are built over an arbitrary composition algebra, but the Jordan identity
+    is proved only in the associative case. Fuller scope notes are in the README and the
+    Challenge docstrings; no Palomar claim is made for any other declaration, and the development
+    is machine checked but unrefereed by any third party, with no priority claimed.
 
 classification:
   arxiv: [math.RA, math.RT]

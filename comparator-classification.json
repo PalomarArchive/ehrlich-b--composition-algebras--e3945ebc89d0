@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ClassificationChallenge",
+  "solution_module": "ClassificationSolution",
+  "theorem_names": [
+    "HurwitzClassification.hurwitz_classification",
+    "HurwitzDimension.finrank_eq_one_or_two_or_four_or_eight",
+    "CayleyDickson.CD.isCompositionAlgebra",
+    "OctonionNucleus.nucleus_real"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

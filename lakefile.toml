@@ -7,6 +7,7 @@ defaultTargets = [
   "DimensionChallenge", "DimensionSolution",
   "CayleyDicksonChallenge", "CayleyDicksonSolution",
   "NucleusChallenge", "NucleusSolution",
+  "ClassificationChallenge", "ClassificationSolution",
 ]
 
 [leanOptions]
@@ -46,3 +47,9 @@ name = "NucleusChallenge"
 
 [[lean_lib]]
 name = "NucleusSolution"
+
+[[lean_lib]]
+name = "ClassificationChallenge"
+
+[[lean_lib]]
+name = "ClassificationSolution"
