@@ -24,8 +24,8 @@ relation `c.coords m = -c.coords m`. Three triples already cover all seven imagi
 indices — `(1,2,4)` kills `3,5,6,7`, `(2,3,5)` kills `1,4,6,7`, `(3,4,6)` kills `1,2,5,7` —
 and all seven are used here for margin.
 
-`decide` handles the `Fin 8` guards.  There is no `native_decide` here or anywhere in this
-development, so nothing below rests on the compiler.
+`decide` handles the `Fin 8` guards.  Nothing here or anywhere in this development is
+discharged by kernel-external evaluation, so nothing below rests on the compiler.
 -/
 namespace Octonion
 
