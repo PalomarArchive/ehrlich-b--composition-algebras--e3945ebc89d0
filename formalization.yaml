@@ -1,0 +1,136 @@
+version: v0.4
+
+project:
+  name: "Euclidean composition algebras over the reals: Hurwitz's theorem in dimension and classification form, with the octonions and Cayley-Dickson doubling"
+  authors:
+    - "Bryan Ehrlich"
+  responsible_maintainers:
+    - "Bryan Ehrlich"
+  license: "Apache-2.0"
+  description: >-
+    A Euclidean composition algebra over R is a real vector space C carrying a unital,
+    not necessarily associative or commutative, R-bilinear product, together with a
+    symmetric positive-definite bilinear form B whose quadratic form N x = B x x is
+    multiplicative: N (x y) = N x * N y. Hurwitz's theorem (1898) says there are exactly
+    four of them: R, C, H and O.
+
+    This development proves it in both forms. The dimension form says a finite-dimensional
+    such algebra has real dimension 1, 2, 4 or 8. The classification form says it is
+    isomorphic, as a composition algebra, to R, C, H or O; the isomorphism is R-linear and
+    preserves the unit, the product and the norm form, so it is an isomorphism of normed
+    algebras and not merely of rings. Both are proved from the four class fields alone: no
+    associativity, no commutativity, no division hypothesis, and no finiteness beyond
+    finite-dimensionality.
+
+    The two directions of one identity. The dimension bound doubles inside C: given a
+    composition subalgebra A and a unit u orthogonal to it, the submodule A + A u is again
+    one, of twice the dimension, and a fourth doubling would force A_3 associative, hence
+    A_2 commutative, hence A_1 inside the line through the unit, a contradiction. The
+    classification needs the converse construction, the external Cayley-Dickson type former
+    CD D = D x D with product (a,b)(c,d) = (a c - d* b, d a + b c*), which is registered
+    here separately: it is a composition algebra whenever D is associative. Associativity
+    enters exactly once, in the cross term, and it is the same identity the dimension proof
+    reads in the opposite direction. That is why the list stops at O, and why the sedenions
+    have zero divisors.
+
+    Also registered, and used by neither Hurwitz theorem: the nucleus of the octonions is
+    the real line. If c associates in the third slot against every pair of octonions, then
+    all seven imaginary coordinates of c vanish. Read against the alternative laws this is
+    sharp, since any two octonions already generate an associative subalgebra.
+
+    Carriers. The octonions are built concretely, as R^8 with the Fano multiplication table
+    written out in coordinates; Degen's eight-square identity is proved from that table with
+    no reference to composition algebras, and it is what discharges the composition law for
+    O. R, C and H are built over Mathlib's carriers. All four are constructed rather than
+    assumed, in the challenge files as well as in the library, because a theorem quantified
+    over an empty class would be vacuously true.
+
+    Scope. Four Comparator configurations are carried, selecting four theorems between them;
+    each configuration is a separate submission and a separate entry, and no one entry
+    contains all four. No Palomar claim is made for any other declaration in the repository.
+
+    What is not here. Aut(O) = G_2 is not stated, nor triality, Spin(8), or anything else
+    about the exceptional groups. H_3(O) is not proved to be a Jordan algebra: the
+    development builds hermitian matrices H_i(C) over an arbitrary composition algebra with
+    the symmetrised product, and proves the Jordan identity only for associative C, which
+    over the Hurwitz list means R, C and H and not O. The rank-three octonionic case is true
+    (Jordan-von Neumann-Wigner) and is not proved here. The Jacobson coordinatization
+    theorem is not proved; HermMat is the carrier its right-hand side needs and nothing more.
+
+classification:
+  arxiv: [math.RA, math.RT]
+  msc2020: [17A75, 11E88, 17A35, 17D05, 17C40, 15A63]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        The development was produced with Anthropic's Claude models in an agentic coding
+        harness (Claude Code) under the author's direction. Proof search, refactoring and
+        the bulk of tactic writing were model-generated; the choice of what to prove, the
+        statements, and all status judgements are the author's, who reviewed and accepted
+        every result.
+    - method: manual
+      tool_setup: >-
+        Portions were written or repaired by hand by the author.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Bryan Ehrlich (author)"
+    - "Adversarial review by separate language-model sessions (Anthropic Claude, OpenAI Codex)"
+  notes: >-
+    The development carries a mechanical audit, AxiomAudit.lean, which on elaboration
+    enforces four gates: over every persisted declaration in the tracked tree, an axiom
+    closure contained in Lean's three core axioms and the absence of any custom axiom
+    declaration, together with a source-coverage check pinning the set of modules on disk to
+    the set imported and to a frozen thirteen-name manifest; exact-closure sentinels on the
+    advertised results; printed-type freezes on both Hurwitz statements, on nucleus_real,
+    and on the CompositionAlgebra and IsCompIso constructors, so that a silent weakening of
+    a statement under an unchanged name fails; and sentinels on the four registered solution
+    theorems, which live outside the tracked prefix. The library contains no sorry and no
+    native_decide; the only sorry declarations in the repository are the four in the
+    challenge files, one per registered theorem. Review was iterative and adversarial rather
+    than external and independent: no third party has refereed this development.
+
+sources:
+  - title: >-
+      Uber die Composition der quadratischen Formen von beliebig vielen Variablen
+    type: paper
+    authors:
+      - "Adolf Hurwitz"
+    relationship: adapts
+    author_endorsement: "n/a"
+    note: >-
+      Nachr. Ges. Wiss. Gottingen (1898) 309-316. Origin of both registered Hurwitz
+      theorems. Hurwitz states the result as a classification of the composition identities
+      for sums of squares; the Lean statements are the modern algebra-theoretic form, over
+      an abstract class rather than over identities in indeterminates, and the proofs are
+      the standard doubling argument rather than Hurwitz's. No priority or novelty is
+      claimed. This is a classical theorem and any formalization of it is a formalization of
+      known mathematics.
+  - title: "The Octonions"
+    type: paper
+    authors:
+      - "John C. Baez"
+    identifier: "arXiv:math/0105155"
+    relationship: background
+    note: >-
+      Bull. Amer. Math. Soc. 39 (2002) 145-205. Source of the Fano-plane multiplication
+      table convention the concrete octonion carrier is written in, and a standard reference
+      for the doubling argument, the nucleus computation and the Moufang identities.
+  - title: >-
+      Composition algebras and their applications, and the nucleus of an alternative algebra
+    type: folklore
+    relationship: formalizes
+    author_endorsement: "n/a"
+    note: >-
+      That the nucleus of the octonions is the real line, and that the Cayley-Dickson double
+      of an associative composition algebra is a composition algebra, are standard textbook
+      facts (Schafer, An Introduction to Nonassociative Algebras; Springer and Veldkamp,
+      Octonions, Jordan Algebras and Exceptional Groups). No single canonical reference is
+      given for the exact forms registered here, and no priority is claimed. We are aware of
+      no formalization of Hurwitz's theorem in Lean or in another proof assistant at the
+      time of submission, and have not carried out a systematic search.
+
+related_formalizations: []
