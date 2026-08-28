@@ -8,12 +8,12 @@ project:
     - "Bryan Ehrlich"
   license: "Apache-2.0"
   description: >-
-    The nucleus of the octonions, in the substantive direction: an octonion that associates in
-    the third slot against every pair of octonions has vanishing imaginary coordinates, so the
-    nucleus lies in R.1. The octonions are built concretely as R^8 with the Fano multiplication
-    table, and the statement uses the bare product, with no typeclass anywhere in the Challenge.
-    The converse inclusion is immediate and is not formalized in this entry. Machine checked,
-    not peer reviewed, no priority claim.
+    Hurwitz's theorem (1898), dimension form: a nontrivial finite-dimensional Euclidean
+    composition algebra over R - a unital, not necessarily associative or commutative bilinear
+    product together with a symmetric positive-definite form whose quadratic form is
+    multiplicative - has real dimension 1, 2, 4 or 8. R, C and H are exhibited so the class is
+    inhabited; the classification into R, C, H and O is strictly stronger and is not part of
+    this entry. Machine checked, not peer reviewed, no priority claim.
 
 classification:
   arxiv: [math.RA, math.RT]
