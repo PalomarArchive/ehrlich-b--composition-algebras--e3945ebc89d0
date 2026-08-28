@@ -8,25 +8,12 @@ project:
     - "Bryan Ehrlich"
   license: "Apache-2.0"
   description: >-
-    Hurwitz's theorem (1898): the Euclidean composition algebras over R - a unital, not
-    necessarily associative or commutative bilinear product together with a symmetric
-    positive-definite form whose quadratic form is multiplicative - are exactly R, C, H and O.
-    One Comparator configuration selects four theorems: the classification, concluding an
-    R-linear isomorphism that preserves the unit, the product and the norm form; the weaker
-    dimension form, that the real dimension is 1, 2, 4 or 8; that the Cayley-Dickson double
-    CD D = D x D is again a composition algebra whenever D is associative, which is why doubling
-    yields C, H and O and then stops; and that the nucleus of O is the real line, in the
-    substantive direction, that an octonion associating in the third slot against every pair has
-    vanishing imaginary coordinates. Nothing beyond the four class fields is assumed - no
-    associativity, no commutativity, no division - and the doubling theorem carries associativity
-    as an explicit hypothesis, isolating the single cross term where it is spent. All four
-    targets are constructed rather than postulated, O concretely as R^8 with the Fano table and
-    Degen's eight-square identity proved from it, so no branch is attained vacuously. Aut(O) =
-    G_2, triality and Spin(8) are absent, and H_3(O) is not shown to be a Jordan algebra:
-    hermitian matrices are built over an arbitrary composition algebra, but the Jordan identity
-    is proved only in the associative case. Fuller scope notes are in the README and the
-    Challenge docstrings; no Palomar claim is made for any other declaration, and the development
-    is machine checked but unrefereed by any third party, with no priority claimed.
+    The nucleus of the octonions, in the substantive direction: an octonion that associates in
+    the third slot against every pair of octonions has vanishing imaginary coordinates, so the
+    nucleus lies in R.1. The octonions are built concretely as R^8 with the Fano multiplication
+    table, and the statement uses the bare product, with no typeclass anywhere in the Challenge.
+    The converse inclusion is immediate and is not formalized in this entry. Machine checked,
+    not peer reviewed, no priority claim.
 
 classification:
   arxiv: [math.RA, math.RT]

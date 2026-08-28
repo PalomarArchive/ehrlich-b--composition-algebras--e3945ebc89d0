@@ -15,7 +15,8 @@ hypothesis anywhere.
 
 It also carries the octonions as a concrete object: the Fano multiplication table written
 out in coordinates, Degen's eight-square identity, the Moufang identities, the trace form,
-and the fact that the nucleus of `𝕆` is `ℝ · 1`.
+and the substantive half of `nucleus 𝕆 = ℝ · 1`: an octonion associating against every pair
+lies in `ℝ · 1` (the converse inclusion is immediate and not formalized).
 
 ## The main results
 
@@ -24,7 +25,7 @@ and the fact that the nucleus of `𝕆` is `ℝ · 1`.
 | Hurwitz, classification form | `CompositionAlgebra.hurwitz_classification` |
 | Hurwitz, dimension form | `CompositionAlgebra.finrank_eq_one_or_two_or_four_or_eight` |
 | Cayley–Dickson doubling preserves the composition law | `CompositionAlgebra.CD.instCompositionAlgebra` |
-| `nucleus 𝕆 = ℝ · 1` | `Octonion.nucleus_real` |
+| nucleus `𝕆 ⊆ ℝ · 1`, the substantive inclusion | `Octonion.nucleus_real` |
 | Degen's eight-square identity | `Octonion.norm_multiplicative` |
 | the middle Moufang identity | `Octonion.moufang_middle` |
 | the octonionic trace form is symmetric and associative | `Octonion.re_mul_comm`, `Octonion.re_mul_assoc` |
