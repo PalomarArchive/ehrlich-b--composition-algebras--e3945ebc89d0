@@ -8,12 +8,14 @@ project:
     - "Bryan Ehrlich"
   license: "Apache-2.0"
   description: >-
-    Hurwitz's theorem (1898), dimension form: a nontrivial finite-dimensional Euclidean
+    Hurwitz's theorem (1898), classification form: a nontrivial finite-dimensional Euclidean
     composition algebra over R - a unital, not necessarily associative or commutative bilinear
     product together with a symmetric positive-definite form whose quadratic form is
-    multiplicative - has real dimension 1, 2, 4 or 8. R, C and H are exhibited so the class is
-    inhabited; the classification into R, C, H and O is strictly stronger and is not part of
-    this entry. Machine checked, not peer reviewed, no priority claim.
+    multiplicative - is isomorphic to R, C, the quaternions or the octonions, by a linear
+    isomorphism preserving the unit, the product and the norm form. All four targets are
+    constructed, with Degen's eight-square identity discharging the octonion composition law,
+    so every branch of the conclusion is attained. Machine checked, not peer reviewed, no
+    priority claim.
 
 classification:
   arxiv: [math.RA, math.RT]

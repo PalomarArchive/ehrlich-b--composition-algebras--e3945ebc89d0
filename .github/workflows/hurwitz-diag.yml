@@ -56,6 +56,24 @@ jobs:
         run: |
           python3 scripts/diff_export.py "$RUNNER_TEMP/hz-challenge.export" "$RUNNER_TEMP/hz-solution.export" \
             HurwitzClassification.hurwitz_classification
+      - name: Canonical challenge diff (the true Palomar predictor)
+        run: |
+          X="$RUNNER_TEMP/lean4export/.lake/build/bin/lean4export"
+          LP=$(lake env printenv LEAN_PATH)
+          T="Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind HurwitzClassification.hurwitz_classification HurwitzDimension.finrank_eq_one_or_two_or_four_or_eight CayleyDickson.CD.isCompositionAlgebra OctonionNucleus.nucleus_real propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce"
+          TH="Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind HurwitzClassification.hurwitz_classification propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce"
+          mkdir -p "$RUNNER_TEMP/canonical-cls" "$RUNNER_TEMP/canonical-hz"
+          lake env lean -o "$RUNNER_TEMP/canonical-cls/ClassificationChallenge.olean" ClassificationChallenge.lean
+          LEAN_PATH="$RUNNER_TEMP/canonical-cls:$LP" "$X" ClassificationChallenge -- $T > "$RUNNER_TEMP/cls-canonical.export"
+          python3 scripts/diff_export.py "$RUNNER_TEMP/cls-canonical.export" "$RUNNER_TEMP/cls-solution.export" \
+            HurwitzClassification.hurwitz_classification \
+            HurwitzDimension.finrank_eq_one_or_two_or_four_or_eight \
+            CayleyDickson.CD.isCompositionAlgebra \
+            OctonionNucleus.nucleus_real
+          lake env lean -o "$RUNNER_TEMP/canonical-hz/HurwitzChallenge.olean" HurwitzChallenge.lean
+          LEAN_PATH="$RUNNER_TEMP/canonical-hz:$LP" "$X" HurwitzChallenge -- $TH > "$RUNNER_TEMP/hz-canonical.export"
+          python3 scripts/diff_export.py "$RUNNER_TEMP/hz-canonical.export" "$RUNNER_TEMP/hz-solution.export" \
+            HurwitzClassification.hurwitz_classification
       - name: Compress exports
         if: always()
         run: gzip -1 "$RUNNER_TEMP"/*.export || true

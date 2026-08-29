@@ -12,9 +12,11 @@ defaultTargets = [
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
-relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
-maxSynthPendingDepth = 3
+# No elaboration-affecting options (maxSynthPendingDepth, relaxedAutoImplicit):
+# Palomar's Comparator compiles the Challenge with plain `lean` and no Lake
+# config, so any option that changes instance synthesis makes the lake-built
+# Solution statement diverge from the canonical Challenge statement.
 
 [[require]]
 name = "mathlib"
