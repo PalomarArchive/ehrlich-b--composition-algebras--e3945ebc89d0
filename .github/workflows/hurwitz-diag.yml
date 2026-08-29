@@ -1,0 +1,68 @@
+# Diagnosis workflow for the Palomar Comparator rejection of
+# HurwitzClassification.hurwitz_classification ("Challenge and solution
+# theorem statement do not match", runs 32643164337 / 32672661949).
+#
+# Locally (macOS/arm64) the lean4export v4.33.0 dumps of both module pairs
+# are statement-identical, so the divergence appears only on a fresh
+# ubuntu-x86_64 build - the environment this workflow reproduces. It mirrors
+# the Comparator pipeline's sequence (build challenge, export, build
+# solution, export) with the same lean4export tag and target list, then
+# diffs the statements the way the Comparator does and uploads the raw
+# exports for offline analysis.
+name: hurwitz-comparator-diagnosis
+on: workflow_dispatch
+permissions: {}
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build lean4export v4.33.0
+        run: |
+          git clone --branch v4.33.0 --depth 1 https://github.com/leanprover/lean4export "$RUNNER_TEMP/lean4export"
+          cd "$RUNNER_TEMP/lean4export" && lake build lean4export
+      - name: Build and export classification pair (Comparator order)
+        run: |
+          X="$RUNNER_TEMP/lean4export/.lake/build/bin/lean4export"
+          T="Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind HurwitzClassification.hurwitz_classification HurwitzDimension.finrank_eq_one_or_two_or_four_or_eight CayleyDickson.CD.isCompositionAlgebra OctonionNucleus.nucleus_real propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce"
+          lake build ClassificationChallenge
+          lake env "$X" ClassificationChallenge -- $T > "$RUNNER_TEMP/cls-challenge.export"
+          lake build ClassificationSolution
+          lake env "$X" ClassificationSolution -- $T > "$RUNNER_TEMP/cls-solution.export"
+      - name: Build and export standalone hurwitz pair (Comparator order)
+        run: |
+          X="$RUNNER_TEMP/lean4export/.lake/build/bin/lean4export"
+          T="Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind HurwitzClassification.hurwitz_classification propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce"
+          lake build HurwitzChallenge
+          lake env "$X" HurwitzChallenge -- $T > "$RUNNER_TEMP/hz-challenge.export"
+          lake build HurwitzSolution
+          lake env "$X" HurwitzSolution -- $T > "$RUNNER_TEMP/hz-solution.export"
+      - name: Diff classification pair statements
+        run: |
+          python3 scripts/diff_export.py "$RUNNER_TEMP/cls-challenge.export" "$RUNNER_TEMP/cls-solution.export" \
+            HurwitzClassification.hurwitz_classification \
+            HurwitzDimension.finrank_eq_one_or_two_or_four_or_eight \
+            CayleyDickson.CD.isCompositionAlgebra \
+            OctonionNucleus.nucleus_real
+      - name: Diff standalone hurwitz pair statements
+        if: always()
+        run: |
+          python3 scripts/diff_export.py "$RUNNER_TEMP/hz-challenge.export" "$RUNNER_TEMP/hz-solution.export" \
+            HurwitzClassification.hurwitz_classification
+      - name: Compress exports
+        if: always()
+        run: gzip -1 "$RUNNER_TEMP"/*.export || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean4export-dumps
+          path: ${{ runner.temp }}/*.export.gz
+          retention-days: 7
+          if-no-files-found: ignore
